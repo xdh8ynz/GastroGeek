@@ -119,6 +119,12 @@
             background: linear-gradient(135deg, #4caf50 0%, #388e3c 100%);
         }
 
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
         .generate-btn:active {
             transform: translateY(1px);
         }
@@ -132,7 +138,7 @@
         }
 
         .recipe-placeholder {
-            display: flex;
+            display: none;
             flex-direction: column;
             align-items: center;
             justify-content: center;
@@ -142,7 +148,28 @@
             text-align: center;
         }
 
-        .recipe-placeholder-icon {
+        .recipe-placeholder.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .recipe-loader {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            min-height: 350px;
+            color: #a5d6a7;
+            text-align: center;
+        }
+
+        .recipe-loader.active {
+            display: flex;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        .recipe-icon {
             font-size: 4rem;
             margin-bottom: 20px;
             opacity: 0.5;
@@ -315,19 +342,27 @@
                 <section class="input-section">
                     <h2 class="section-title">Ваши ингредиенты</h2>
                     <textarea id="ingredientsInput" placeholder="Введите продукты, из которых хотите приготовить блюдо...&#10;&#10;Например:&#10;курица, рис, лук, морковь, чеснок"></textarea>
-                    <button class="generate-btn" onclick="generateRecipe()">
+                    <button class="generate-btn" onclick="generateRecipe()" id="buttonGenerate">
                         &#128171; Сгенерировать рецепт
                     </button>
                 </section>
                 <section class="recipe-section">
-                    <div class="recipe-placeholder" id="placeholder">
-                        <div class="recipe-placeholder-icon">&#127860;</div>
+                    <div class="recipe-placeholder active" id="placeholder">
+                        <div class="recipe-icon">&#127860;</div>
                         <div class="recipe-placeholder-text">
                             Введите ингредиенты и нажмите кнопку,
                             <br>
                             чтобы получить идеальный рецепт.
                         </div>
                     </div>
+
+                    <div class="recipe-loader" id="loader">
+                        <div class="recipe-icon">&#8987;</div>
+                        <div class="recipe-placeholder-text">
+                            Генерируем рецепт...
+                        </div>
+                    </div>
+
                     <div class="recipe-content" id="recipeContent">
                         <h2 class="recipe-title" id="recipeTitle"></h2>
                         <p class="recipe-description" id="recipeDescription"></p>
@@ -374,11 +409,17 @@
         </div>
         <script>
             async function generateRecipe() {
-                const placeholder = document.getElementById("placeholder");
                 const recipeContent = document.getElementById("recipeContent");
+                recipeContent.classList.remove("active");
 
-                placeholder.style.display = "none";
-                recipeContent.classList.add("active");
+                const generateButton = document.getElementById("buttonGenerate");
+                generateButton.disabled = true;
+
+                const placeholder = document.getElementById("placeholder");
+                placeholder.classList.remove("active");
+
+                const loader = document.getElementById("loader");
+                loader.classList.add("active");
 
                 const input = document.getElementById("ingredientsInput").value.trim();
 
@@ -395,6 +436,10 @@
                 url.search = new URLSearchParams(params).toString();
                 const response = await fetch(url);
                 parseResponse(response);
+
+                loader.classList.remove("active");
+                recipeContent.classList.add("active");
+                generateButton.disabled = false;
             }
 
             async function parseResponse(response) {
@@ -443,7 +488,7 @@
             document
                 .getElementById("ingredientsInput")
                 .addEventListener("keydown", function (e) {
-                    if (e.key === "Enter") {
+                    if (e.key === "Enter" && document.getElementById("buttonGenerate").disabled === false) {
                         generateRecipe();
                     }
                 });
