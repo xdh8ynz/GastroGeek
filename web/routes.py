@@ -21,7 +21,6 @@ async def show_root_page(request: Request):
 
 
 # TODO: сделать асинхронной
-# TODO: добавить индикатор загрузки
 @router.get("/generate", response_class=JSONResponse)
 def generate_recipe(ingredients: str):
     recipe = ai.recipe_generator.generate_recipe(ingredients, client)
