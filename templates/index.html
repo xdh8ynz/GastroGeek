@@ -257,7 +257,7 @@
         }
 
         .recipe-tip {
-            margin-top: 30px;
+            margin-top: 20px;
             padding: 20px;
             background: #f1f8f1;
             border-left: 4px solid #66bb6a;
@@ -314,7 +314,7 @@
             <main class="main-content">
                 <section class="input-section">
                     <h2 class="section-title">Ваши ингредиенты</h2>
-                    <textarea id="ingredientsInput" placeholder="Введите ингредиенты через запятую или каждый с новой строки...&#10;&#10;Например:&#10;курица, рис, лук, морковь, чеснок"></textarea>
+                    <textarea id="ingredientsInput" placeholder="Введите продукты, из которых хотите приготовить блюдо...&#10;&#10;Например:&#10;курица, рис, лук, морковь, чеснок"></textarea>
                     <button class="generate-btn" onclick="generateRecipe()">
                         &#128171; Сгенерировать рецепт
                     </button>
@@ -331,6 +331,26 @@
                     <div class="recipe-content" id="recipeContent">
                         <h2 class="recipe-title" id="recipeTitle"></h2>
                         <p class="recipe-description" id="recipeDescription"></p>
+                        <h3 class="recipe-section-title">Пищевая ценность на порцию (КБЖУ)</h3>
+                        <div class="recipe-meta">
+                            <div class="meta-item">
+                                <span>Калории: </span>
+                                <span id="kcal"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span>Белки: </span>
+                                <span id="carbohydrates"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span>Жиры: </span>
+                                <span id="fats"></span>
+                            </div>
+                            <div class="meta-item">
+                                <span>Углеводы: </span>
+                                <span id="proteins"></span>
+                            </div>
+                        </div>
+                        <h3 class="recipe-section-title">Характеристики блюда</h3>
                         <div class="recipe-meta">
                             <div class="meta-item">
                                 <span>&#9203;</span>
@@ -341,10 +361,12 @@
                                 <span id="difficulty"></span>
                             </div>
                         </div>
-                        <h3 class="recipe-section-title">Ингредиенты:</h3>
+                        <h3 class="recipe-section-title">Ингредиенты</h3>
                         <ul class="ingredients-list" id="ingredientsList"></ul>
                         <h3 class="recipe-section-title">Приготовление:</h3>
                         <ol class="steps-list" id="stepsList"></ol>
+
+                        <h3 class="recipe-section-title">Совет по приготовлению</h3>
                         <p class="recipe-tip" id="recipeTip"></p>
                     </div>
                 </section>
@@ -385,9 +407,19 @@
                 const ingredients = jsonObject.ingredients;
                 const steps = jsonObject.steps;
                 const tip = jsonObject.tip;
+                const kcal = jsonObject.kilocalories;
+                const carbohydrates = jsonObject.carbohydrates;
+                const fats = jsonObject.fats;
+                const proteins = jsonObject.proteins;
 
                 document.getElementById("recipeTitle").textContent = title;
                 document.getElementById("recipeDescription").textContent = description;
+
+                document.getElementById("kcal").textContent = kcal;
+                document.getElementById("carbohydrates").textContent = carbohydrates;
+                document.getElementById("fats").textContent = fats;
+                document.getElementById("proteins").textContent = proteins;
+
                 document.getElementById("cookTime").textContent = time;
                 document.getElementById("difficulty").textContent = difficulty;
 

@@ -19,7 +19,6 @@ async def show_root_page(request: Request):
 
 
 # TODO: сделать асинхронной
-# TODO: добавить генерацию ккал
 # TODO: добавить валидацию JSON
 # TODO: добавить индикатор загрузки
 # TODO: добавить pydantic
