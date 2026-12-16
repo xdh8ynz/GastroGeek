@@ -20,7 +20,6 @@ async def show_root_page(request: Request):
     return templates.TemplateResponse(request, "index.html")
 
 
-# TODO: реализовать кеширование ответов
 @router.get("/generate", response_class=JSONResponse)
 async def generate_recipe(ingredients: str):
     recipe = await ai.recipe_generator.generate_recipe(ingredients, client)

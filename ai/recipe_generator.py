@@ -1,6 +1,7 @@
 from pathlib import Path
 
 import openai
+from async_lru import alru_cache
 from openai import AsyncOpenAI
 from openai.types.chat import (
     ChatCompletionSystemMessageParam,
@@ -13,6 +14,7 @@ from core.utility import load_file, preprocessing
 parent_path = Path(__file__).resolve().parent
 
 
+@alru_cache
 async def generate_recipe(
     ingredients: str,
     client: AsyncOpenAI,
