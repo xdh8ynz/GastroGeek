@@ -435,6 +435,10 @@
 
                 url.search = new URLSearchParams(params).toString();
                 const response = await fetch(url);
+
+                if (!response.ok)
+                    return;
+
                 parseResponse(response);
 
                 loader.classList.remove("active");

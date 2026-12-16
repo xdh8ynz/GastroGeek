@@ -20,10 +20,10 @@ async def show_root_page(request: Request):
     return templates.TemplateResponse(request, "index.html")
 
 
-# TODO: сделать асинхронной
+# TODO: реализовать кеширование ответов
 @router.get("/generate", response_class=JSONResponse)
-def generate_recipe(ingredients: str):
-    recipe = ai.recipe_generator.generate_recipe(ingredients, client)
+async def generate_recipe(ingredients: str):
+    recipe = await ai.recipe_generator.generate_recipe(ingredients, client)
 
     try:
         Recipe.model_validate_json(recipe)

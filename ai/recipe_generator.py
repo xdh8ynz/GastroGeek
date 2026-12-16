@@ -1,8 +1,7 @@
-from functools import cache
 from pathlib import Path
 
 import openai
-from openai import OpenAI
+from openai import AsyncOpenAI
 from openai.types.chat import (
     ChatCompletionSystemMessageParam,
     ChatCompletionUserMessageParam,
@@ -14,10 +13,9 @@ from core.utility import load_file, preprocessing
 parent_path = Path(__file__).resolve().parent
 
 
-@cache
-def generate_recipe(
+async def generate_recipe(
     ingredients: str,
-    client: OpenAI,
+    client: AsyncOpenAI,
 ) -> str:
     system_prompt = load_file(parent_path / SYSTEM_PROMPT_PATH)
     user_prompt = load_file(parent_path / USER_PROMPT_PATH).format(
@@ -35,7 +33,7 @@ def generate_recipe(
     )
 
     try:
-        response = client.chat.completions.create(
+        response = await client.chat.completions.create(
             model=MODEL,
             messages=[system_message, user_message],
             temperature=TEMPERATURE,
